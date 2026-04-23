@@ -1,50 +1,90 @@
-# Welcome to your Expo app 👋
+# Movies
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo mobile de descoberta de filmes construído com Expo, React Native e NativeWind. Permite navegar por um catálogo de filmes, visualizar detalhes e explorar uma interface limpa com suporte a Android, iOS e Web.
 
-## Get started
+## Stack
 
-1. Install dependencies
+- **[Expo](https://expo.dev) ~54** com New Architecture habilitada
+- **[Expo Router](https://docs.expo.dev/router/introduction) ~6** — roteamento baseado em arquivos com rotas tipadas
+- **[React Native](https://reactnative.dev) 0.81** — framework mobile
+- **[NativeWind](https://www.nativewind.dev) ^4** — Tailwind CSS para React Native
+- **[TypeScript](https://www.typescriptlang.org) ~5.9** — tipagem estática
+- **[react-native-safe-area-context](https://github.com/th3rdwave/react-native-safe-area-context)** — suporte a safe areas
+- **[react-native-reanimated](https://docs.swmansion.com/react-native-reanimated) ~4** — animações de alta performance
 
-   ```bash
-   npm install
-   ```
+## Estrutura do projeto
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+movies/
+├── app/
+│   ├── _layout.tsx          # Layout raiz com Stack navigator
+│   ├── index.tsx            # Tela principal — lista de filmes
+│   ├── globals.css          # Diretivas Tailwind (base, components, utilities)
+│   └── movie/
+│       └── [id].tsx         # Tela de detalhes do filme
+├── constants/
+│   ├── movies.ts            # Dados mock dos filmes
+│   ├── icons.ts             # Referências de ícones
+│   └── images.ts            # Referências de imagens
+├── assets/                  # Ícones, imagens e splash screen
+├── tailwind.config.js       # Configuração do Tailwind com tema customizado
+├── metro.config.js          # Configuração do Metro com NativeWind
+└── babel.config.js          # Preset Expo com jsxImportSource NativeWind
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Pré-requisitos
 
-## Learn more
+- Node.js >= 18
+- npm >= 10
+- [Expo Go](https://expo.dev/go) no dispositivo físico, ou emulador Android/iOS configurado
 
-To learn more about developing your project with Expo, look at the following resources:
+## Instalação
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm install
+```
 
-## Join the community
+## Executando o projeto
 
-Join our community of developers creating universal apps.
+```bash
+# Inicia o servidor de desenvolvimento
+npx expo start
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# Abre diretamente no Android
+npx expo start --android
+
+# Abre diretamente no iOS
+npx expo start --ios
+
+# Abre no navegador (Web)
+npx expo start --web
+```
+
+Ao iniciar, escaneie o QR code com o **Expo Go** (Android) ou com a câmera (iOS).
+
+## Scripts disponíveis
+
+| Comando           | Descrição                            |
+| ----------------- | ------------------------------------ |
+| `npm start`       | Inicia o servidor Metro              |
+| `npm run android` | Abre no emulador/dispositivo Android |
+| `npm run ios`     | Abre no simulador/dispositivo iOS    |
+| `npm run web`     | Abre no navegador                    |
+| `npm run lint`    | Executa o linter (ESLint)            |
+
+## Tema de cores
+
+As cores do projeto são definidas em `tailwind.config.js`:
+
+| Token       | Valor     |
+| ----------- | --------- |
+| `primary`   | `#030014` |
+| `secondary` | `#151312` |
+| `accent`    | `#AB8BFF` |
+| `light.100` | `#D6C7FF` |
+| `light.200` | `#A8B5DB` |
+| `dark.100`  | `#221F3D` |
+
+## Licença
+
+Projeto pessoal para fins de estudo e desenvolvimento.
