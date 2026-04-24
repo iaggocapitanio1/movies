@@ -14,7 +14,7 @@ const SearchBar = ({
   onPress,
 }: SearchBarProps) => {
   return (
-    <View className="flex-row items-center bg-dark-200 rounded-full px-4 py-2">
+    <View className="flex-row items-center bg-dark-100 rounded-full px-4 py-2">
       <Image
         source={icons.search}
         className="size-5"
